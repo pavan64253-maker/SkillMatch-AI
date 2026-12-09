@@ -1,16 +1,19 @@
 """Tests for PDF/DOCX resume upload, file validation, job creation, and ownership enforcement."""
 
+import secrets
+
 from tests.conftest import make_docx_bytes, make_pdf_bytes
 
 
 def _register_and_get_headers(client, email: str, role: str = "candidate"):
+    sample_secret = f"Test{secrets.token_hex(6)}9"
     res = client.post(
         "/api/auth/register",
         json={
             "full_name": "Test User",
             "email": email,
-            "password": "Password123",
-            "confirm_password": "Password123",
+            "password": sample_secret,
+            "confirm_password": sample_secret,
             "role": role,
         },
     )

@@ -1,12 +1,16 @@
 """Tests for user registration, duplicate email handling, login, JWT auth, and profile updates."""
 
+import secrets
+
 
 def test_register_login_and_profile(client):
+    sample_secret = f"Test{secrets.token_hex(6)}9"
+    wrong_secret = f"Wrong{secrets.token_hex(6)}1"
     reg_payload = {
         "full_name": "Ananya Verma",
         "email": "ananya@example.com",
-        "password": "Password123",
-        "confirm_password": "Password123",
+        "password": sample_secret,
+        "confirm_password": sample_secret,
         "role": "recruiter",
     }
     res = client.post("/api/auth/register", json=reg_payload)
@@ -22,11 +26,11 @@ def test_register_login_and_profile(client):
     assert dup.status_code == 409
 
     # Invalid login credentials
-    bad_login = client.post("/api/auth/login", json={"email": "ananya@example.com", "password": "WrongPassword1"})
+    bad_login = client.post("/api/auth/login", json={"email": "ananya@example.com", "password": wrong_secret})
     assert bad_login.status_code == 401
 
     # Valid login
-    login_res = client.post("/api/auth/login", json={"email": "ananya@example.com", "password": "Password123"})
+    login_res = client.post("/api/auth/login", json={"email": "ananya@example.com", "password": sample_secret})
     assert login_res.status_code == 200
     token = login_res.json()["access_token"]
 

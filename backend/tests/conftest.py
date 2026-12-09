@@ -2,6 +2,7 @@
 
 import io
 import os
+import secrets
 import sys
 from pathlib import Path
 
@@ -17,7 +18,7 @@ if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
 os.environ["DATABASE_URL"] = "sqlite:///./test_skillmatch.db"
-os.environ["SECRET_KEY"] = "test-secret-key-for-skillmatch-ai-suite-2026"
+os.environ["SECRET_KEY"] = secrets.token_hex(32)
 os.environ["UPLOAD_DIR"] = str(BACKEND_DIR / "tests" / "_tmp_uploads")
 
 from app.core.database import Base, get_db  # noqa: E402

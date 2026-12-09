@@ -61,5 +61,5 @@ def verify_db_connection() -> bool:
             conn.execute(text("SELECT 1"))
         return True
     except Exception as exc:
-        logger.error("Database connectivity check failed: %s", exc)
+        logger.error("Database connectivity check failed (%s).", type(exc).__name__)
         return False

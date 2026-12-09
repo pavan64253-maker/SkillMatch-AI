@@ -1,12 +1,15 @@
-"""Application configuration loaded and validated from environment variables."""
+"""Application configuration loaded and validated from environment variables or DPAPI store."""
 
+import secrets
 from functools import lru_cache
 from pathlib import Path
 from typing import List, Optional
 from urllib.parse import quote_plus
 
-from pydantic import Field, field_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+from app.core.secrets_store import load_dpapi_secrets
 
 
 BASE_DIR = Path(__file__).resolve().parents[2]
@@ -27,10 +30,7 @@ class Settings(BaseSettings):
     DEBUG: bool = True
     API_V1_PREFIX: str = "/api"
 
-    SECRET_KEY: str = Field(
-        default="dev-only-change-in-production-skillmatch-ai-secret-key-2026",
-        min_length=16,
-    )
+    SECRET_KEY: str = Field(default="")
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
 
@@ -50,10 +50,19 @@ class Settings(BaseSettings):
     ML_OUTPUTS_DIR: str = "../ml_project/outputs"
     SENTENCE_BERT_MODEL: str = "all-MiniLM-L6-v2"
 
+    @model_validator(mode="after")
+    def populate_from_dpapi_or_ephemeral(self) -> "Settings":
+        dpapi = load_dpapi_secrets()
+        if not self.DB_PASSWORD and dpapi.get("DB_PASSWORD"):
+            self.DB_PASSWORD = dpapi["DB_PASSWORD"]
+        if not self.SECRET_KEY or self.SECRET_KEY.startswith("replace-with-"):
+            self.SECRET_KEY = dpapi.get("SECRET_KEY") or secrets.token_hex(32)
+        return self
+
     @field_validator("SECRET_KEY")
     @classmethod
     def validate_secret_key(cls, value: str) -> str:
-        if len(value.strip()) < 16:
+        if value and len(value.strip()) < 16:
             raise ValueError("SECRET_KEY must be at least 16 characters long.")
         return value
 

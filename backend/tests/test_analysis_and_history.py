@@ -1,16 +1,19 @@
 """End-to-end integration tests for single matching, bulk ranking, history, dashboard, and report exports."""
 
+import secrets
+
 from tests.conftest import make_docx_bytes, make_pdf_bytes
 
 
 def _auth_headers(client, email: str):
+    sample_secret = f"Test{secrets.token_hex(6)}9"
     res = client.post(
         "/api/auth/register",
         json={
             "full_name": "Integration Tester",
             "email": email,
-            "password": "Password123",
-            "confirm_password": "Password123",
+            "password": sample_secret,
+            "confirm_password": sample_secret,
             "role": "recruiter",
         },
     )

@@ -1,0 +1,23 @@
+{
+  "random_seed": 42,
+  "feature_names": [
+    "tfidf_similarity",
+    "semantic_similarity",
+    "required_skill_match_ratio",
+    "missing_skill_ratio",
+    "preferred_skill_match_ratio",
+    "experience_relevance",
+    "education_relevance",
+    "skill_jaccard_similarity"
+  ],
+  "scaled_models": [
+    "Logistic Regression",
+    "Support Vector Machine"
+  ],
+  "sbert_model": "all-MiniLM-L6-v2",
+  "train_rows": 540,
+  "test_rows": 151,
+  "raw_inspection": {
+    "raw_files_found": []
+  }
+}

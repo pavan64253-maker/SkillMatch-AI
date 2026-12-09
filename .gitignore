@@ -1,0 +1,37 @@
+# Python environment
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+myenv/
+venv/
+.venv/
+env/
+
+# Environment variables
+.env
+backend/.env
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Uploads and temporary files
+backend/uploads/*
+!backend/uploads/.gitkeep
+*.log
+
+# ML artifacts (large binaries optional, keep structure)
+ml_project/data/raw/*.csv
+ml_project/data/raw/*.zip
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

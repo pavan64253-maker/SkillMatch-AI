@@ -1,0 +1,230 @@
+{
+  "generated_at": "2026-12-09T14:26:30.087029+00:00",
+  "best_model": "Support Vector Machine",
+  "comparison_summary": "On the held-out synthetic test split (151 pairs), Support Vector Machine achieved the highest F1-score (0.9677) with Accuracy=0.9735, Precision=0.9677, Recall=0.9677, and ROC-AUC=0.9862.",
+  "dataset_info": {
+    "source": "Synthetic paired dataset (ml_project/data/synthetic/synthetic_resume_job_pairs.csv)",
+    "is_synthetic": true,
+    "total_pairs": 691,
+    "train_pairs": 540,
+    "test_pairs": 151,
+    "train_positive_rate": 0.4648,
+    "test_positive_rate": 0.4106,
+    "group_leakage_prevention": "Candidates and jobs partitioned strictly before pair generation."
+  },
+  "models": [
+    {
+      "model_name": "Logistic Regression",
+      "accuracy": 0.9669,
+      "precision_score": 0.9672,
+      "recall_score": 0.9516,
+      "f1_score": 0.9593,
+      "roc_auc": 0.9891,
+      "confusion_matrix": [
+        [
+          87,
+          2
+        ],
+        [
+          3,
+          59
+        ]
+      ],
+      "best_params": {
+        "clf__C": 1.0
+      },
+      "feature_importance": [
+        {
+          "feature": "required_skill_match_ratio",
+          "label": "Required Skill Match Ratio",
+          "importance": 0.186
+        },
+        {
+          "feature": "missing_skill_ratio",
+          "label": "Missing Required Skill Ratio",
+          "importance": 0.186
+        },
+        {
+          "feature": "skill_jaccard_similarity",
+          "label": "Overall Skill Jaccard Overlap",
+          "importance": 0.1695
+        },
+        {
+          "feature": "tfidf_similarity",
+          "label": "TF-IDF Cosine Similarity",
+          "importance": 0.1344
+        },
+        {
+          "feature": "experience_relevance",
+          "label": "Experience Alignment Score",
+          "importance": 0.0988
+        },
+        {
+          "feature": "preferred_skill_match_ratio",
+          "label": "Preferred Skill Match Ratio",
+          "importance": 0.0967
+        },
+        {
+          "feature": "semantic_similarity",
+          "label": "Sentence-BERT Semantic Similarity",
+          "importance": 0.069
+        },
+        {
+          "feature": "education_relevance",
+          "label": "Education Alignment Score",
+          "importance": 0.0595
+        }
+      ]
+    },
+    {
+      "model_name": "Random Forest",
+      "accuracy": 0.9536,
+      "precision_score": 0.9365,
+      "recall_score": 0.9516,
+      "f1_score": 0.944,
+      "roc_auc": 0.988,
+      "confusion_matrix": [
+        [
+          85,
+          4
+        ],
+        [
+          3,
+          59
+        ]
+      ],
+      "best_params": {
+        "clf__max_depth": 4,
+        "clf__n_estimators": 100
+      },
+      "feature_importance": [
+        {
+          "feature": "required_skill_match_ratio",
+          "label": "Required Skill Match Ratio",
+          "importance": 0.2469
+        },
+        {
+          "feature": "missing_skill_ratio",
+          "label": "Missing Required Skill Ratio",
+          "importance": 0.1897
+        },
+        {
+          "feature": "skill_jaccard_similarity",
+          "label": "Overall Skill Jaccard Overlap",
+          "importance": 0.1723
+        },
+        {
+          "feature": "semantic_similarity",
+          "label": "Sentence-BERT Semantic Similarity",
+          "importance": 0.1685
+        },
+        {
+          "feature": "tfidf_similarity",
+          "label": "TF-IDF Cosine Similarity",
+          "importance": 0.1453
+        },
+        {
+          "feature": "preferred_skill_match_ratio",
+          "label": "Preferred Skill Match Ratio",
+          "importance": 0.0714
+        },
+        {
+          "feature": "experience_relevance",
+          "label": "Experience Alignment Score",
+          "importance": 0.0042
+        },
+        {
+          "feature": "education_relevance",
+          "label": "Education Alignment Score",
+          "importance": 0.0018
+        }
+      ]
+    },
+    {
+      "model_name": "Support Vector Machine",
+      "accuracy": 0.9735,
+      "precision_score": 0.9677,
+      "recall_score": 0.9677,
+      "f1_score": 0.9677,
+      "roc_auc": 0.9862,
+      "confusion_matrix": [
+        [
+          87,
+          2
+        ],
+        [
+          2,
+          60
+        ]
+      ],
+      "best_params": {
+        "clf__C": 1.0,
+        "clf__kernel": "rbf"
+      },
+      "feature_importance": []
+    }
+  ],
+  "kmeans_clusters": [
+    {
+      "cluster_id": 0,
+      "label": "Python & Data Science",
+      "candidate_count": 14,
+      "top_terms": [
+        "data",
+        "matplotlib",
+        "seaborn",
+        "analyst",
+        "statistics",
+        "numpy",
+        "scikit",
+        "learn"
+      ]
+    },
+    {
+      "cluster_id": 1,
+      "label": "Frontend & Web Development",
+      "candidate_count": 33,
+      "top_terms": [
+        "react",
+        "typescript",
+        "css3",
+        "html5",
+        "fastapi",
+        "axios",
+        "sqlalchemy",
+        "jest"
+      ]
+    },
+    {
+      "cluster_id": 2,
+      "label": "Java & Backend Engineering",
+      "candidate_count": 27,
+      "top_terms": [
+        "java",
+        "apache",
+        "etl",
+        "postgresql",
+        "airflow",
+        "linux",
+        "microservices",
+        "mysql"
+      ]
+    },
+    {
+      "cluster_id": 3,
+      "label": "AI, NLP & Machine Learning",
+      "candidate_count": 16,
+      "top_terms": [
+        "nlp",
+        "learning",
+        "ai",
+        "idf",
+        "tf",
+        "pytorch",
+        "bert",
+        "shap"
+      ]
+    }
+  ],
+  "synthetic_disclaimer": "Metrics are computed on a held-out split of synthetic labeled resume-job pairs with strict candidate/job group separation. They do not represent real-world hiring accuracy."
+}
